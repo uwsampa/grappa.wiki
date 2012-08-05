@@ -1,6 +1,6 @@
 Apache Hadoop includes a distributed file system called "HDFS" which we plan to use in some incarnation in Grappa.
 
-For now, we have the latest stable version of Hadoop downloaded/installed at:
+For now, we have the latest stable version of Hadoop downloaded from [hadoop.apache.org](http://hadoop.apache.org/common/releases.html#Download), installed at:
 `/sampa/share/hadoop-1.0.3`
 
 ## Environment variables:
@@ -10,3 +10,44 @@ For now, we have the latest stable version of Hadoop downloaded/installed at:
     LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$JAVA_HOME/jre/lib/amd64/server:$HADOOP_HOME/c++/Linux-amd64-64/lib:$HADOOP_HOME/lib/native/Linux-amd64-64
     CLASSPATH=$(echo $HADOOP_HOME/*.jar | tr ' ' ':'):$(echo $HADOOP_HOME/lib/*.jar | tr ' ' ':'):$HADOOP_HOME/conf
 
+## Building
+Include/library flags:
+
+	-I$(HADOOP_HOME)/c++/Linux-amd64-64/include
+	-I$(HADOOP_HOME)/src/c++/libhdfs
+	-I$(JAVA_HOME)/include
+	-L$(HADOOP_HOME)/c++/Linux-amd64-64/lib
+	-L$(JAVA_HOME)/jre/lib/amd64/server
+	-lhdfs
+	-ljvm
+
+## Daemons
+Configuration files for HDFS are in `$(HADOOP_HOME)/conf`.
+
+* `masters`: n71.sampa
+* `slaves`: [grappa nodes]?
+* `core-site.xml`, `mapred-site.xml`, `hdfs-site.xml`: Configure various things like:
+	 - where daemons run (n71 & all Grappa nodes)
+	 - block size, amount of memory for caching, etc.
+	 - amount of duplication (1)
+	 - where hadoop files go on each of the 'slaves' (/scratch/hadoop.{name,data})
+
+### Startup/teardown
+
+	> cd $(HADOOP_HOME)
+	# set up & format HDFS (need to do this the first time, and if things are going wrong)
+	> bin/hadoop namenode -format
+	# start daemons (should see nameserver, job managers, & dataservers)
+	> bin/start-all.sh
+	# shutdown
+	> bin/stop-all.sh
+
+### Interact with HDFS
+You can't interact with the HDFS stuff directly, so you have to go through the Hadoop executable. Note: it seems to work best to give an "absolute" path for HDFS destinations ("/" refers to the root of HDFS's filesystem).
+
+	# 'ls'
+	> $(HADOOP_HOME)/bin/hadoop dfs -ls /grappa_ckpts
+	# Copy files into HDFS, they should get distributed across 
+	> #(HADOOP_HOME)/bin/hadoop dfs -put <localfile> <dst>
+	# List the rest of the available filesystem commands
+	> #(HADOOP_HOME)/bin/hadoop dfs
