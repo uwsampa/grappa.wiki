@@ -51,7 +51,7 @@ You can't interact with the HDFS stuff directly, so you have to go through the H
 	# 'ls'
 	> $(HADOOP_HOME)/bin/hadoop dfs -ls /grappa_ckpts
 	# Copy files into HDFS, they should get distributed across 
-	> #(HADOOP_HOME)/bin/hadoop dfs -put <localfile> <dst>
+	> $(HADOOP_HOME)/bin/hadoop dfs -put <localfile> <dst>
 	# List the rest of the available filesystem commands
 	> #(HADOOP_HOME)/bin/hadoop dfs
 ```
