@@ -2,3 +2,8 @@ Notes and ideas related to the enhanced C++ syntax that we'd like to have to wri
 
 # For loops
 Cilk-style
+```cpp
+cilk_for( int x=0; x < 2; x++ ) {
+  // do stuff
+}
+```
