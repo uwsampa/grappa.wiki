@@ -30,7 +30,6 @@ int vend = cxoff[1];
 - Cilk-like `spawn` syntax (with special keyword so we can capture pass arguments, etc).
 - Do we want Cilk semantics as well?
     - Implicit `sync` when the `spawn` goes out of scope
-    - 
 - Lambdas: get a closure which 'captures' the stuff we'd need to send automatically.
 - Challenges:
     - Variable size tasks: We currently assume tasks are a fixed size, but the size/type of a lambda is determined by the implicit/explicit captures. We'd need to either:
