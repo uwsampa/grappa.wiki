@@ -2,18 +2,60 @@
 Notes and ideas related to the enhanced C++ syntax that we'd like to have to write Grappa programs easier (and better). Most likely these will consist of uses of C++11 features such as lambdas, GCC (or C++11-style) attributes (on types or code blocks), and good old-fashioned compiler pragmas.
 
 ## Global pointers
-Use GCC-style attributes to annotate pointers that should be considered global.
-
+- Use GCC-style variable attributes to annotate pointers that should be considered global.
 ```cpp
 #define global __attribute__(grappa_global)
 int global * xs;
 ```
 
-In the absence of any analyses or hints otherwise, dereference of a global pointer get turned into the appropriate calls to delegate operations. This re-writing should be done by a simple LLVM pass.
-
-```python
+### Compiler passes
+- Straightforward transformation of dereferences to delegate ops
+```cpp
 int x = xs[i]; // => int x = SoftXMT_delegate_read(xs+i);
 xs[i] = 1; // => SoftXMT_delegate_write(xs+i, 1);
+```
+- Cache adjacent dereferences
+```cpp
+int vstart = xoff[2*v];
+int vend = xoff[2*v+1];
+// generates:
+int _buf[2];
+Incoherent<int>::RO cxoff(xoff+2*v, 2, _buf);
+int vstart = cxoff[0];
+int vend = cxoff[1];
+```
+- Make compiler 'aware' of these global pointers and allow it to do caching around them as long as it knows it can hold onto the value.
+
+## Tasks
+- Cilk-like `spawn` syntax (with special keyword so we can capture pass arguments, etc).
+- Do we want Cilk semantics as well?
+    - Implicit `sync` when the `spawn` goes out of scope
+    - 
+- Lambdas: get a closure which 'captures' the stuff we'd need to send automatically.
+- Challenges:
+    - Variable size tasks: We currently assume tasks are a fixed size, but the size/type of a lambda is determined by the implicit/explicit captures. We'd need to either:
+        - Support variable-sized tasks
+        - Implicitly cache global * to lambda on execution of task
+        - Hack the compiler to give us an efficient compromise (like see if it can fit it into a 4-arg task directly or whether it has to generate RO/RW cache calls)
+    - Determine what's local/remote (maybe we can get away with just assuming everything's remote and counting on cache/delegate short-circuiting to take care of things).
+    - `sync`: what do we want it to do? We don't particularly have a way to 
+- Example:
+```cpp
+int pair[2];
+int x = 13;
+grappa_spawn [=]() {
+    pair[0] = compute1(x);
+}();
+auto t2 = [=](int n) { pair[1] = compute2(n); };
+grappa_spawn(t2, n);
+```
+- Private spawn with optional location
+```cpp
+Node target = 2;
+extern int global * xs;
+grappa_spawn_private([=]() {
+    xs[SoftXMT_mynode()] = 1;
+}, target);
 ```
 
 ## For loops
@@ -51,3 +93,5 @@ forall (int i : range(0, N)) {
 }
 ```
 
+### Lambda-based loops
+- Lambdas have 'captures' which would let us determine what 
