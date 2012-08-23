@@ -27,7 +27,7 @@ We've discussed using Cilk-style semantics in for loops. In particular, it would
 extern int global * xs;
 int total = 0;
 forall ( int i=0; i < N; i++ ) {
-	fetch_add(&total, xs[i]);
+    fetch_add(&total, xs[i]);
 }
 ```
 
@@ -39,7 +39,7 @@ forall ( int i=0; i < N; i++ ) {
 #define cache(addr, start, end) __attribute__(incoherent_cache(addr, start, end));
 int total = 0;
 forall (int& x : cache(xs, 0, N)) {
-	fetch_add(&total, x);
+    fetch_add(&total, x);
 }
 ```
 
@@ -47,7 +47,7 @@ forall (int& x : cache(xs, 0, N)) {
 - An alternate approach: use for-each syntax with 'range' construct to restrict to disallow weird for-loop trickery.
 ```cpp
 forall (int i : range(0, N)) {
-	fetch_add(&total, xs[i]);
+    fetch_add(&total, xs[i]);
 }
 ```
 
