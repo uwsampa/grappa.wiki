@@ -46,15 +46,17 @@ grappa_spawn [=]() {
     pair[0] = compute1(x);
 }();
 auto t2 = [=](int n) { pair[1] = compute2(n); };
-grappa_spawn(t2, n);
+// creates public task by default
+grappa_spawn t2(n);
 ```
 - Private spawn with optional location
 ```cpp
 Node target = 2;
 extern int global * xs;
-grappa_spawn_private([=]() {
+// when 'target' node is specified, task *must* execute on that node, so spawn private task there
+grappa_spawn(target) [=]() {
     xs[SoftXMT_mynode()] = 1;
-}, target);
+}();
 ```
 
 ## For loops
