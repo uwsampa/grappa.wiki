@@ -1,6 +1,11 @@
 # Grappa Syntax
 Notes and ideas related to the enhanced C++ syntax that we'd like to have to write Grappa programs easier (and better). Most likely these will consist of uses of C++11 features such as lambdas, GCC (or C++11-style) attributes (on types or code blocks), and good old-fashioned compiler pragmas.
 
+## TODO
+* Nail down a list of global * analyses and try to decide which ones are implementable
+* See if it looks like DragonEgg would carry attributes through to LLVM IR, and look into how Cilk constructs would appear in LLVM IR (probably have to do that ourselves?)
+* Come up with syntax for if we did `grappa_spawn` and `grappa_for` as hijacked function calls
+
 ## Global pointers
 - Use GCC-style variable attributes to annotate pointers that should be considered global.
 ```cpp
