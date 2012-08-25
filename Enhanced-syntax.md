@@ -145,7 +145,7 @@ We've discussed using Cilk-style semantics in for loops. In particular, it would
 * Pragmas before loop
 	- Familiar approach, similar to OpenMP-style pragmas
 	- Can provide an essentially arbitrary amount of extra information
-	- Syntax: cache(<variable>[, <induction expression>][, <num elements>])
+	- Syntax: `cache(<variable>[, <induction expression>][, <num elements>])`
 	- Example:
 	```cpp
 	#pragma grappa cache(xs) cache(xoff,2*i,2)
