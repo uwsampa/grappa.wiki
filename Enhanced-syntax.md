@@ -24,57 +24,124 @@ xs[i] = 1; // => SoftXMT_delegate_write(xs+i, 1);
     - LLVM passes can determine where things could be kept in registers to eliminate redundant loads, etc. 
         * Trick would be making sure it uses normal loads/stores to put temp values on the task's own stack (if not done right, could issue delegate ops for *all* loads/stores)
     - For instance, compiler can issue a single delegate read each for `xs[j]` & `xs[i]` in: `int distance = (xs[j]-xs[i])*(xs[j]-xs[i])`.
-- Cache adjacent dereferences
-```cpp
-int vstart = xoff[2*v];
-int vend = xoff[2*v+1];
-// generates:
-int _buf[2];
-Incoherent<int>::RO cxoff(xoff+2*v, 2, _buf);
-int vstart = cxoff[0];
-int vend = cxoff[1];
-```
-
+- Special Grappa-specific transformations
+	- Cache adjacent dereferences (special case of 'bundle' operation below?)
+	```cpp
+	int vstart = xoff[2*v];
+	int vend = xoff[2*v+1];
+	// generates:
+	int _buf[2];
+	Incoherent<int>::RO cxoff(xoff+2*v, 2, _buf);
+	int vstart = cxoff[0];
+	int vend = cxoff[1];
+	```
+	- Bundle multiple remote reads and issue them together to allow the delegate ops to proceed in parallel
+		* Requires knowing dependences between reads and allowable reorderings
+	- Automatically generate 'update' delegate ops
+		* There may be cases where a variable is simply read and updated (simplest case is +=, but more complicated operations may be done)
+		* It should be safe to transform these from a delegate read and delegate write into a single delegate 'update'
+	
 ## Tasks
 - Use lambdas to get a closure which 'captures' the stuff we'd need to package with the task
-### Cilk-like  `spawn`
-- Cilk uses a special keyword, we don't want to hack the frontend ourselves, so options are:
-    - Use Cilk-Plus GCC branch, with DragonEgg plugin to do LLVM optimization and codegen passes.
-    - *Not* GCC-style attributes can't go on statements (specifically function calls)
-    - C++11 attributes can go on statements, but neither GCC or Clang supports these yet
-- Do we want Cilk semantics as well?
-    - Implicit `sync` when the `spawn` goes out of scope
-- Example:
-```cpp
-int pair[2];
-int x = 13;
-grappa_spawn [=]() {
-    pair[0] = compute1(x);
-}();
-auto t2 = [=](int n) { pair[1] = compute2(n); };
-// creates public task by default
-grappa_spawn t2(n);
-```
-    - Private spawn with optional location
-```cpp
-Node target = 2;
-extern int global * xs;
-// when 'target' node is specified, task *must* execute on that node, so spawn private task there
-grappa_spawn(target) [=]() {
-    xs[SoftXMT_mynode()] = 1;
-}();
-```
+- Need compiler support in order to:
+	- Handle pass-by-reference captures
+		* either disallow them for public/remote tasks 
+		* or change them into appropriate delegate reads/writes
 
-- *Or* Hijack a function call in the compiler (this could work for )
+### Possible syntaxes
+* Cilk-like  `spawn` keyword
+	- Cilk uses a special keyword, we don't want to hack the frontend ourselves, so options are:
+	    - Use Cilk-Plus GCC branch, with DragonEgg plugin to do LLVM optimization and codegen passes.
+	    - *Not* GCC-style attributes can't go on statements (specifically function calls)
+	    - C++11 attributes can go on statements, but neither GCC or Clang supports these yet
+	- Do we want Cilk semantics as well?
+	    - Implicit `sync` when the `spawn` goes out of scope
+	- Example:
+	```cpp
+	int pair[2];
+	int x = 13;
+	grappa_spawn [=]() {
+		// `pair` needs to be global if task is stolen
+	    pair[0] = compute1(x);
+	}();
+	auto t2 = [=](int n) { pair[1] = compute2(n); };
+	grappa_spawn t2(n);
+	// private/remote spawn if given remote location
+	Node target = 2;
+	grappa_spawn(target) [=](int value) {
+	    xs[mynode()] = value;
+	}(13);
+	```
+
+* Special function call
+	- Avoid messing with compiler frontend
+	- Example:
+	```cpp
+	Node target = 2;
+	int pair[2];
+	int x = 13;
+	grappa_spawn([=](int value) {
+		pair[0] = compute1(x);
+	});
+	auto t2 = [=](int n) { pair[1] = compute2(n); };
+	// args come after...
+	grappa_spawn(t2, n);
+	// private/remote spawn if given remote location as first argument (function overloading)
+	grappa_spawn(target, [=](int value) {
+	    xs[mynode()] = value;
+	}, 13);
+	```
 
 - Implementation Challenges:
     - Variable size tasks: We currently assume tasks are a fixed size, but the size/type of a lambda is determined by the implicit/explicit captures. We'd need to either:
         - Support variable-sized tasks
         - Implicitly cache global * to lambda on execution of task
         - Hack the compiler to give us an efficient compromise (like see if it can fit it into a 4-arg task directly or whether it has to generate RO/RW cache calls)
-    - Determine what's local/remote (maybe we can get away with just assuming everything's remote and counting on cache/delegate short-circuiting to take care of things).
+    - Determine what's local/remote
+		* maybe we can get away with changing all pointers to `global *` (and let short-circuiting help the case where the task isn't stolen)
     - Do pass to find minimal set of captures (I doubt the default implementation does this), so if `x` and `y` or only ever accessed as `x+y` then we should be able to just pass `x+y` in the capture.
     - `sync`: what do we want it to do? We would need to implement a slightly smarter 'GlobalTaskJoiner' that implicitly waits at the end of the scope, but this should be doable.
+
+### Automatic delegates, CPS Transform
+- Generic delegate operations can allow multiple things to be done on the remote side without multiple round-trips
+- If a number of operations can be shown to be to the same node, it may be possible to automatically eliminate round-trips by packaging them up into a delegate operation
+	- Example automatic delegate:
+	```cpp
+	int x = 13;
+	int global* a, global* b; // both on node 2
+	*a = *b + x;
+	// currently would be:
+	int b_val = delegate_read(b);
+	delegate_write(b_val + x);
+	// with delegate instead:
+	grappa_delegate(2, [=]() {
+		// all local
+		*a = *b + x;
+	});
+	```
+- Continuations...
+	- Rather than suspending on long delegate operations, with some compiler help we could turn the stuff after a delegate operation into a 'continuation' (lambda) that gets executed when the delegate finishes
+		- It isn't clear if this is better than tying up a stack because the data for the continuation has to live somewhere
+		- Might only be useful if the amount of state needed for the continuation is small, then it can just be sent along with the delegate op and optionally executed at remote location
+	- Example:
+	```cpp
+	int x = 13;
+	int global * a; // 2D-address to node 2
+	grappa_delegate(2, [=]() {
+		*a = x;
+	});
+	x = 14;
+	// becomes...
+	int x = 13;
+	int global * a;
+	auto cont = [&]() { x = 14; }
+	Node origin = mynode();
+	grappa_delegate(2, [=](){
+		*a = x;
+		grappa_spawn(cont);
+	});
+	```
+	- If this was done everywhere, we could eliminate the need to suspend tasks entirely...
 
 ## For loops
 We've discussed using Cilk-style semantics in for loops. In particular, it would be useful to us to delay consistency on writes until after the loop is completed. This shouldn't affect syntax, though, so maybe we can worry about that later.
