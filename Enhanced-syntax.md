@@ -19,6 +19,11 @@ int global * xs;
 int x = xs[i]; // => int x = SoftXMT_delegate_read(xs+i);
 xs[i] = 1; // => SoftXMT_delegate_write(xs+i, 1);
 ```
+- Make compiler 'aware' of these global pointers and allow it to do caching around them as long as it knows it can hold onto the value.
+    - If this pass is done after the compiler has determined which loads/stores it can keep in registers, then this might just happen automatically
+    - LLVM passes can determine where things could be kept in registers to eliminate redundant loads, etc. 
+        * Trick would be making sure it uses normal loads/stores to put temp values on the task's own stack (if not done right, could issue delegate ops for *all* loads/stores)
+    - For instance, compiler can issue a single delegate read each for `xs[j]` & `xs[i]` in: `int distance = (xs[j]-xs[i])*(xs[j]-xs[i])`.
 - Cache adjacent dereferences
 ```cpp
 int vstart = xoff[2*v];
@@ -29,11 +34,6 @@ Incoherent<int>::RO cxoff(xoff+2*v, 2, _buf);
 int vstart = cxoff[0];
 int vend = cxoff[1];
 ```
-- Make compiler 'aware' of these global pointers and allow it to do caching around them as long as it knows it can hold onto the value.
-    - If this pass is done after the compiler has determined which loads/stores it can keep in registers, then this might just happen automatically
-    - LLVM passes can determine where things could be kept in registers to eliminate redundant loads, etc. 
-        * Trick would be making sure it uses normal loads/stores to put temp values on the task's own stack (if not done right, could issue delegate ops for *all* loads/stores)
-    - For instance, compiler can issue a single delegate read each for `xs[j]` & `xs[i]` in: `int distance = (xs[j]-xs[i])*(xs[j]-xs[i])`.
 
 ## Tasks
 - Use lambdas to get a closure which 'captures' the stuff we'd need to package with the task
@@ -79,49 +79,78 @@ grappa_spawn(target) [=]() {
 ## For loops
 We've discussed using Cilk-style semantics in for loops. In particular, it would be useful to us to delay consistency on writes until after the loop is completed. This shouldn't affect syntax, though, so maybe we can worry about that later.
 
-### Traditional loops
-- Too general? We can only directly call `async_parallel_for` if it's doing `i++` and no funny business.
-- Are there ways we could support generalized for loops? How does Cilk do it? Do they just create loop instances serially?
-- Example:
-```cpp
-extern int global * xs;
-int total = 0;
-forall ( int i=0; i < N; i++ ) {
-    fetch_add(&total, xs[i]);
-}
-```
+### Loop styles
 
-### New C++11 for-each loops.
-- Use attribute to mark the extents of the global array accesses.
-- I have to say, I'm not actually very happy with this approach--seems to force a particular way of programming (one that I think not many C/C++ programmers are used to). And it's not a general solution because it doesn't allow you to index into multiple caches.
-- Example:
-```cpp
-#define cache(addr, start, end) __attribute__(incoherent_cache(addr, start, end));
-int total = 0;
-forall (int& x : cache(xs, 0, N)) {
-    fetch_add(&total, x);
-}
-```
+* Traditional loops (Cilk-style)
+    - Too general? We can only directly call `async_parallel_for` if it's doing `i++` and no funny business.
+    - `cilk_for` works this way, and it's just a compilation error if they try to write things in the loop  header that Cilk doesn't understand (i.e. only a single declaration, only fixed increments, etc.)
+    - Example:
+	```cpp
+	extern int global * xs;
+	int total = 0;
+	grappa_for ( int i=0; i < N; i++ ) {
+		fetch_add(&total, xs[i]);
+	}
+	```
 
-- How to extend this kind of for-each loop to support multiple caches? Something like Chapel's zipper loop syntax? I'd rather just give indexes and let the compiler figure it out, it at all possible, but it may be that the analysis is too hairy.
-- An alternate approach: use for-each syntax with 'range' construct to restrict to disallow weird for-loop trickery.
-```cpp
-forall (int i : range(0, N)) {
-    fetch_add(&total, xs[i]);
-}
-```
+* New C++11 for-each loops.
+	- For-each syntax with 'range' construct
+		- Allows to restrict to only strict ranges rather than having to make sure their loop increment is good
+	- Example:
+	```cpp
+	grappa_for (int i : range(0, N)) {
+	    fetch_add(&total, xs[i]);
+	}
+	```
 
-### Lambda-based loops
-- Lambdas have 'captures' which would let us determine what 
+* Lambda-based loops
+	- To avoid changing the frontend to include a `grappa_for` keyword, we might want to just hijack a special function call which would then take a lambda for the body (strictly speaking, it would take a 'task', however you want to express it).
+	- Example:
+	```cpp
+	grappa_for (0, N, [=](int i) {
+		fetch_add(&total, xs[i]);
+	});
+	```
 
 ### Caching in for loops
-- We can explicitly say what should be cached in a for loop with another GCC-style varible attribute
-- `cached([induction expr = <induction variable>][, num elements = 1])`
-    - `induction expression` lets it know which elements will be accessed in this iteration (*on second thought, what does this really give us beyond what can be implicitly determined?*)
-```cpp
-forall (int i = 0; i < N; i++) {
-    // explicitly cache with offset
-    int cached(i+offset) * cxs = xs;
-    int cached(2*i,2) * cxoff = xoff;
-}
-```
+* Redeclaration
+	- We can explicitly say what should be cached in a for loop with another GCC-style varible attribute
+	- `cached([induction expr = <induction variable>][, num elements = 1])`
+	    - `induction expression` lets it know which elements will be accessed in this iteration
+			* (*on second thought, what does this really give us beyond what can be implicitly determined?*)
+		- `num elements` is the number of elements to cache for each iteration
+	```cpp
+	grappa_for (int i = 0; i < N; i++) {
+	    // explicitly cache with offset
+	    int cached(i+offset) * cxs = xs;
+	    int cached(2*i,2) * cxoff = xoff;
+		int n = cxoff(2*i+1) - cxoff(2*i);
+		fetch_add(&cxs[i], n);
+	}
+	```
+* Explicit as part of C++11-style for-each loop
+	- Use attributes to make a 'vector'-style declaration of the array being iterated over and how it should be cached
+	- I have to say, I'm not actually very happy with this approach--seems to force a particular way of programming (one that I think not many C/C++ programmers are used to). And it's not a general solution because it doesn't allow you to index into multiple caches.
+	- Example:
+	```cpp
+	#define cache(addr, start, end) __attribute__(incoherent_cache(addr, start, end));
+	int total = 0;
+	grappa_for (int& x : cache(xs, 0, N)) {
+	    int n = xoff[2*i+1] - xoff[2*i];
+		fetch_add(&xs[i], n);
+	}
+	```
+	- How to extend this kind of for-each loop to support multiple caches? Something like Chapel's zipper loop syntax? I'd rather just give indexes and let the compiler figure it out, it at all possible, but it may be that the analysis is too hairy.
+
+* Pragmas before loop
+	- Familiar approach, similar to OpenMP-style pragmas
+	- Can provide an essentially arbitrary amount of extra information
+	- Syntax: cache(<variable>[, <induction expression>][, <num elements>])
+	- Example:
+	```cpp
+	#pragma grappa cache(xs) cache(xoff,2*i,2)
+	grappa_for (int i=0; i<N; i++) {
+		int n = xoff[2*i+1] - xoff[2*i];
+		fetch_add(&xs[i], n);
+	}
+	```
