@@ -183,7 +183,7 @@ We've discussed using Cilk-style semantics in for loops. In particular, it would
 * Redeclaration
 	- We can explicitly say what should be cached in a for loop with another GCC-style varible attribute
 	- `cached([induction expr = <induction variable>][, num elements = 1])`
-	    - `induction expression` lets it know which elements will be accessed in this iteration
+        - `induction expression` lets it know which elements will be accessed in this iteration
 			* (*on second thought, what does this really give us beyond what can be implicitly determined?*)
 		- `num elements` is the number of elements to cache for each iteration
 	```cpp
