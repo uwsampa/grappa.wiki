@@ -37,7 +37,12 @@ Configuration files for HDFS are in `$(HADOOP_HOME)/conf`.
 ### Startup/teardown
 ```bash
 > cd $(HADOOP_HOME)
-# set up & format HDFS (need to do this the first time, and if things are going wrong)
+# (note: if things are going wrong, must first physically delete HDFS data on all nodes)
+    # start shell on all grappa nodes (assuming that's where HDFS's data lives)
+    > clush -bw `sinfo -p grappa -o '%N' -h`
+    > rm -rf /scratch/hadoop.data
+    > quit
+# set up & format HDFS (need to do this the first time)
 > bin/hadoop namenode -format
 # ssh to master node
 > ssh n71.sampa  
