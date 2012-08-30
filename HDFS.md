@@ -51,10 +51,10 @@ Configuration files for HDFS are in `$(HADOOP_HOME)/conf`.
 ### Interact with HDFS
 You can't interact with the HDFS stuff directly, so you have to go through the Hadoop executable. Note: it seems to work best to give an "absolute" path for HDFS destinations ("/" refers to the root of HDFS's filesystem).
 ```bash
-	# 'ls'
-	> $(HADOOP_HOME)/bin/hadoop dfs -ls /grappa_ckpts
-	# Copy files into HDFS, they should get distributed across 
-	> $(HADOOP_HOME)/bin/hadoop dfs -put <localfile> <dst>
-	# List the rest of the available filesystem commands
-	> $(HADOOP_HOME)/bin/hadoop dfs
+# 'ls'
+> $(HADOOP_HOME)/bin/hadoop dfs -ls /grappa_ckpts
+# Copy files into HDFS, they should get distributed across 
+> $(HADOOP_HOME)/bin/hadoop dfs -put <localfile> <dst>
+# List the rest of the available filesystem commands
+> $(HADOOP_HOME)/bin/hadoop dfs
 ```
