@@ -5,22 +5,22 @@ For now, we have the latest stable version of Hadoop downloaded from [hadoop.apa
 
 ## Environment variables:
 ```bash
-    JAVA_HOME=/usr/lib/jvm/java-1.6.0-openjdk-1.6.0.0.x86_64
-    HADOOP_HOME=/sampa/share/hadoop-1.0.3
-    LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$JAVA_HOME/jre/lib/amd64/server:$HADOOP_HOME/c++/Linux-amd64-64/lib:$HADOOP_HOME/lib/native/Linux-amd64-64
-    CLASSPATH=$(echo $HADOOP_HOME/*.jar | tr ' ' ':'):$(echo $HADOOP_HOME/lib/*.jar | tr ' ' ':'):$HADOOP_HOME/conf
+JAVA_HOME=/usr/lib/jvm/java-1.6.0-openjdk-1.6.0.0.x86_64
+HADOOP_HOME=/sampa/share/hadoop-1.0.3
+LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$JAVA_HOME/jre/lib/amd64/server:$HADOOP_HOME/c++/Linux-amd64-64/lib:$HADOOP_HOME/lib/native/Linux-amd64-64
+CLASSPATH=$(echo $HADOOP_HOME/*.jar | tr ' ' ':'):$(echo $HADOOP_HOME/lib/*.jar | tr ' ' ':'):$HADOOP_HOME/conf
 ```
 
 ## Building
 Include/library flags:
 ```bash
-	-I$(HADOOP_HOME)/c++/Linux-amd64-64/include
-	-I$(HADOOP_HOME)/src/c++/libhdfs
-	-I$(JAVA_HOME)/include
-	-L$(HADOOP_HOME)/c++/Linux-amd64-64/lib
-	-L$(JAVA_HOME)/jre/lib/amd64/server
-	-lhdfs
-	-ljvm
+-I$(HADOOP_HOME)/c++/Linux-amd64-64/include
+-I$(HADOOP_HOME)/src/c++/libhdfs
+-I$(JAVA_HOME)/include
+-L$(HADOOP_HOME)/c++/Linux-amd64-64/lib
+-L$(JAVA_HOME)/jre/lib/amd64/server
+-lhdfs
+-ljvm
 ```
 
 ## Daemons
