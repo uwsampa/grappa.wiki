@@ -36,13 +36,16 @@ Configuration files for HDFS are in `$(HADOOP_HOME)/conf`.
 
 ### Startup/teardown
 ```bash
-	> cd $(HADOOP_HOME)
-	# set up & format HDFS (need to do this the first time, and if things are going wrong)
-	> bin/hadoop namenode -format
-	# start daemons (should see nameserver, job managers, & dataservers)
-	> bin/start-all.sh
-	# shutdown
-	> bin/stop-all.sh
+> cd $(HADOOP_HOME)
+# set up & format HDFS (need to do this the first time, and if things are going wrong)
+> bin/hadoop namenode -format
+# ssh to master node
+> ssh n71.sampa  
+# start dfs daemons (should see nameservers & dataservers start up)
+# note: this must be called from the master node or else the nameserver will be running in the wrong place
+> bin/start-dfs.sh
+# shutdown
+> bin/stop-dfs.sh
 ```
 
 ### Interact with HDFS
