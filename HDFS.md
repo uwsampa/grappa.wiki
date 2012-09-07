@@ -111,3 +111,10 @@ For Hadoop v1.0.3, the code for fuse-dfs can be found in `/src/contrib/fuse-dfs`
   - Might have the wrong port. Check the NameNode log for the port (see above)
   - Kill the `./fuse_dfs` process
   - Clean up the mounted fs: `sudo umount -l /scratch/hdfs` (if you don't, you'll get errors that say `Transport endpoint is not connected`)
+
+### Automount
+Should be able to add the following to /etc/fstab, if the wrapper_script is on your path and named `fuse_dfs`.
+
+```fstab
+fuse_dfs#dfs://<namenode>:<port> /mountpoint fuse usertrash,rw 0 0
+```
