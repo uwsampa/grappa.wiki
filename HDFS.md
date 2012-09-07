@@ -53,8 +53,9 @@ Configuration files for HDFS are in `$(HADOOP_HOME)/conf`.
 > bin/stop-dfs.sh
 ```
 
-### Interact with HDFS
+### Interact with FS on cmdline
 You can't interact with the HDFS stuff directly, so you have to go through the Hadoop executable. Note: it seems to work best to give an "absolute" path for HDFS destinations ("/" refers to the root of HDFS's filesystem).
+
 ```bash
 # 'ls'
 > $(HADOOP_HOME)/bin/hadoop dfs -ls /grappa_ckpts
@@ -62,4 +63,3 @@ You can't interact with the HDFS stuff directly, so you have to go through the H
 > $(HADOOP_HOME)/bin/hadoop dfs -put <localfile> <dst>
 # List the rest of the available filesystem commands
 > $(HADOOP_HOME)/bin/hadoop dfs
-```
