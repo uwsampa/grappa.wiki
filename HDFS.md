@@ -63,3 +63,51 @@ You can't interact with the HDFS stuff directly, so you have to go through the H
 > $(HADOOP_HOME)/bin/hadoop dfs -put <localfile> <dst>
 # List the rest of the available filesystem commands
 > $(HADOOP_HOME)/bin/hadoop dfs
+```
+
+# WebHDFS
+* Allows for access over HTTP
+* Built into hadoop v1.0.3 and integrated with the DFS NameNodes and DataNodes, so no extra servers need to be fired up
+* To enable, add the following to `conf/hdfs-site.xml` (and restart dfs servers):
+```xml
+<property>
+    <name>dfs.webhdfs.enabled</name>
+    <value>true</value>
+</property>
+```
+
+# Fuse DFS
+For Hadoop v1.0.3, the code for fuse-dfs can be found in `/src/contrib/fuse-dfs`.
+## Building:
+```bash
+# in $HADOOP_HOME/src/contrib/fuse-dfs
+> ./configure
+# make sure `$JAVA_HOME`, `$HADOOP_HOME` is set correctly
+# may also have to manually point LD_LIBRARY_PATH & CPATH at libhdfs ($HADOOP_HOME/c++/Linux-amd64-64/{include,lib})
+> make
+# executable `fuse_dfs` should be built in fuse-dfs/src
+```
+## Running:
+* Find `fuse_dfs_wrapper.sh` in fuse-dfs/src, edit the paths in there to reflect your system
+* Find out which port the namenode is listening on. I think the default for v1.0.3 is **8020**, but you can also check in the NameNode's log file by searching for this line:
+```
+2012-09-07 11:09:28,854 INFO org.apache.hadoop.hdfs.server.namenode.NameNode: Namenode up at: n71.sampa/10.1.2.71:8020
+```
+* Test out your configuration:
+```bash
+# in $HADOOP_HOME/src/contrib/fuse-dfs/src
+> sudo ./fuse_dfs_wrapper.sh dfs://<namenode-hostname>:<namenode-port> <mount-point>
+# (for example)
+> mkdir /scratch/hdfs
+> sudo ./fuse_dfs_wrapper.sh dfs://n71.sampa:8020 /scratch/hdfs
+# ignore the warning 'fuse-dfs didn't recognize /scratch/hdfs,-2', it apparently says that no matter what
+# check that it's working:
+> ls /scratch/hdfs
+```
+### Debugging
+* Fuse logs things in `/var/log/messages`, so check there for messages
+  - `ERROR: could not connect to n71.sampa:50070 fuse_impls_getattr.c:37` meant that I had the wrong port
+* Input/output error (`ls: cannot access /scratch/hdfs: Input/output error`)
+  - Might have the wrong port. Check the NameNode log for the port (see above)
+  - Kill the `./fuse_dfs` process
+  - Clean up the mounted fs: `sudo umount -l /scratch/hdfs` (if you don't, you'll get errors that say `Transport endpoint is not connected`)
