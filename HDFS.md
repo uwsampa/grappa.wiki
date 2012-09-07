@@ -97,6 +97,9 @@ For Hadoop v1.0.3, the code for fuse-dfs can be found in `/src/contrib/fuse-dfs`
 ```
 2012-09-07 11:09:28,854 INFO org.apache.hadoop.hdfs.server.namenode.NameNode: Namenode up at: n71.sampa/10.1.2.71:8020
 ```
+```bash
+grep -R 'Namenode up at' logs/
+```
 * Test out your configuration:
 ```bash
 # in $HADOOP_HOME/src/contrib/fuse-dfs/src
