@@ -65,6 +65,8 @@ You can't interact with the HDFS stuff directly, so you have to go through the H
 > $(HADOOP_HOME)/bin/hadoop dfs
 ```
 
+-----------------------------------
+
 # WebHDFS
 * Allows for access over HTTP
 * Built into hadoop v1.0.3 and integrated with the DFS NameNodes and DataNodes, so no extra servers need to be fired up
@@ -75,6 +77,8 @@ You can't interact with the HDFS stuff directly, so you have to go through the H
     <value>true</value>
 </property>
 ```
+
+-----------------------------------
 
 # Fuse DFS
 For Hadoop v1.0.3, the code for fuse-dfs can be found in `/src/contrib/fuse-dfs`.
