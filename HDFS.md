@@ -85,10 +85,9 @@ For Hadoop v1.0.3, the code for fuse-dfs can be found in `/src/contrib/fuse-dfs`
 ## Building:
 ```bash
 # in $HADOOP_HOME/src/contrib/fuse-dfs
-> ./configure
-# make sure `$JAVA_HOME`, `$HADOOP_HOME` is set correctly
-# may also have to manually point LD_LIBRARY_PATH & CPATH at libhdfs ($HADOOP_HOME/c++/Linux-amd64-64/{include,lib})
-> make
+# make sure `$JAVA_HOME` and `$HADOOP_HOME` env. variables are set correctly
+> ./configure LDFLAGS="-L$HADOOP_HOME/c++/Linux-amd64-64/lib -L$JAVA_HOME/jre/lib/amd64/server" CFLAGS="-I$HADOOP_HOME/src/c++/libhdfs"
+> make PERMS=1
 # executable `fuse_dfs` should be built in fuse-dfs/src
 ```
 ## Running:
