@@ -109,6 +109,11 @@ For Hadoop v1.0.3, the code for fuse-dfs can be found in `/src/contrib/fuse-dfs`
 # ignore the warning 'fuse-dfs didn't recognize /scratch/hdfs,-2', it apparently says that no matter what
 # check that it's working:
 > ls /scratch/hdfs
+# I have made some simple scripts to start and stop fuse-dfs nodes when they go down.
+# You'll know they've gone down if they say "Transport endpoint is not connected."
+# To restart, just ssh to the node and run:
+> sudo /sampa/share/hadoop-1.0.3/bin/stop-fuse-dfs.sh
+> sudo /sampa/share/hadoop-1.0.3/bin/start-fuse-dfs.sh
 ```
 ### Debugging
 * Fuse logs things in `/var/log/messages`, so check there for messages
