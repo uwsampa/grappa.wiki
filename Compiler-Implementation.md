@@ -18,3 +18,10 @@ It seems fairly supported to hack a new attribute into Clang. This is a bit more
 
 ## Implementing enhanced syntax
 * See [[Enhanced syntax]] (or [Enhanced syntax](Enhanced-syntax)).
+
+## Test table syntax
+| Compiler | Plugin support        |
+|----------|-----------------------|
+| GCC      | 4.7 has good support. |
+| Clang    | Next to none.         |
+| LLVM     | Highly extensible.    |
