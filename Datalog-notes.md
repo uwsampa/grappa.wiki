@@ -23,3 +23,8 @@
 
 #### Other semantic databases
 * [[http://en.wikipedia.org/wiki/Virtuoso_Universal_Server]]
+
+{{{ blue-modern
+  alice->bob: Test
+  bob->alice: Test response
+}}}
