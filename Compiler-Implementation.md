@@ -25,3 +25,5 @@ It seems fairly supported to hack a new attribute into Clang. This is a bit more
 | GCC      | 4.7 has good support. |
 | Clang    | Next to none.         |
 | LLVM     | Highly extensible.    |
+
+Blah blah blah.
