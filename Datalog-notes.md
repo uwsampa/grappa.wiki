@@ -37,9 +37,10 @@
 * select
 * project
 * join
-
-#### 
-
+* others
+  * aggregation
+  * union
+  * application-specific stuff
 
 #### stuff
 * greenplum (has some column-oriented stuff but not fully
@@ -53,4 +54,5 @@
 * sp^2bench : a sparql benchmark suite (icde 09)
   * q7 is the one that's hard.
 
+* relational algebra (database textbook: )
 
