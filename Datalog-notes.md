@@ -50,6 +50,7 @@
 #### john's problem set
 * word problems
 * c loops
-* sp\[^2\]bench : a sparql benchmark suite (icde 09)
+* sp^2bench : a sparql benchmark suite (icde 09)
+  * q7 is the one that's hard.
 
 
