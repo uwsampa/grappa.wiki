@@ -27,4 +27,5 @@ It seems fairly supported to hack a new attribute into Clang. This is a bit more
 | LLVM     | Highly extensible.    |
 
 ### Math support?
-$\frac{1}{2}$
+
+$$ \frac{1}{2} $$
