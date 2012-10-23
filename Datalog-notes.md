@@ -1,5 +1,11 @@
 
-###relational algebra -> nested loops
+Why Datalog over SPARQL? 
+- Datalog allows general recursion; SPARQL only allows structural
+  recursion in recent version
+- Lots of research on optimization in the 80's
+- Some commerical success (http://www.logicblox.com/)
+
+### relational algebra -> nested loops
 * select
 * project
 * join
