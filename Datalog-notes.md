@@ -35,3 +35,5 @@
 * ```id``` is unique
 * ```id``` maps to multiple ```name```s
 * ```name``` maps to multiple ```addresses```
+* find all ids that share two or more addresses with another id
+* or that share single address, compute distance function on name and select if close enough
