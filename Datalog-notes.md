@@ -28,3 +28,10 @@
   alice->bob: Test
   bob->alice: Test response
 }}}
+
+
+#### example from insurance people
+* triple: ```{ id, name, address }```
+* ```id``` is unique
+* ```id``` maps to multiple ```name```s
+* ```name``` maps to multiple ```addresses```
