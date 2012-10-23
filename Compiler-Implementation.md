@@ -16,3 +16,5 @@ It seems fairly supported to hack a new attribute into Clang. This is a bit more
 * As far as I can tell, it should **not** require the changes that Adrian and Joe had to make. There have been some efforts to improve how this is handled since 2.9 which they hacked. Will have to implement it to be sure.
 * See: [Clang Internals - Adding Attributes](http://clang.llvm.org/docs/InternalsManual.html#AddingAttributes)
 
+## Implementing enhanced syntax
+* See [[Enhanced syntax]] (or [Enhanced syntax](Enhanced-syntax)).
