@@ -5,11 +5,6 @@
 - Lots of research on optimization in the 80's
 - Some commerical success ([[http://www.logicblox.com/]])
 
-#### relational algebra -> nested loops
-* select
-* project
-* join
-
 #### use cases
 * applications that generate queries
 * alerts
@@ -37,3 +32,24 @@
 * ```name``` maps to multiple ```addresses```
 * find all ids that share two or more addresses with another id
 * or that share single address, compute distance function on name and select if close enough
+
+#### relational algebra -> nested loops or whatever
+* select
+* project
+* join
+
+#### 
+
+
+#### stuff
+* greenplum (has some column-oriented stuff but not fully
+* virtuoso (13-hour tournament query)
+* SPARQL benchmarks? ([[http://blog.dydra.com/2011/05/27/sp2b-benchmarks]])
+
+
+#### john's problem set
+* word problems
+* c loops
+* sp^2bench : a sparql benchmark suite (icde 09)
+
+
