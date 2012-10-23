@@ -169,6 +169,14 @@ We've discussed using Cilk-style semantics in for loops. In particular, it would
 	    fetch_add(&total, xs[i]);
 	}
 	```
+  - Could also generate "forall_local" calls if iterating over Grappa array:
+  ```cpp
+  extern double * global base;
+  grappa::array<double> xs(base, N);
+  grappa_for (double& x : xs) {
+    // run locally where 'v' is
+  }
+  ```
 
 * Lambda-based loops
 	- To avoid changing the frontend to include a `grappa_for` keyword, we might want to just hijack a special function call which would then take a lambda for the body (strictly speaking, it would take a 'task', however you want to express it).
@@ -178,6 +186,12 @@ We've discussed using Cilk-style semantics in for loops. In particular, it would
 		fetch_add(&total, xs[i]);
 	});
 	```
+  - Similar to C++11-style loop, `forall_local` could be generated:
+  ```cpp
+  grappa_for (xs, [=](double& v) {
+    fetch_add(&total, v);
+  });
+  ```
 
 ### Caching in for loops
 * Redeclaration
