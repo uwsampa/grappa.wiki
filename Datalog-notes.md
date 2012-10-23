@@ -1,5 +1,5 @@
 
-####Why Datalog over SPARQL? 
+#### Why Datalog over SPARQL? 
 - Datalog allows general recursion; SPARQL only allows structural
   recursion in recent version
 - Lots of research on optimization in the 80's
