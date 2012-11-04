@@ -37,6 +37,11 @@ xs[i] = 1; // => SoftXMT_delegate_write(xs+i, 1);
 	```
 	- Bundle multiple remote reads and issue them together to allow the delegate ops to proceed in parallel
 		* Requires knowing dependences between reads and allowable reorderings
+    * Also handle multiple "allreduce"s, e.g.:
+    ```cpp
+    nfrontier_edges += allreduce_add(delta_frontier_edges);
+    nremaining_edges += allreduce_add(delta_frontier_edges);
+    ```
 	- Automatically generate 'update' delegate ops
 		* There may be cases where a variable is simply read and updated (simplest case is +=, but more complicated operations may be done)
 		* It should be safe to transform these from a delegate read and delegate write into a single delegate 'update'
