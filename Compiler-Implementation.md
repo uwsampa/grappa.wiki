@@ -5,7 +5,7 @@ In Doug Gregor's [Extending Clang](http://llvm.org/devmtg/2011-11/Gregor_Extendi
 ## Built-in `annotate` attribute
 Your annotation is just a string argument passed to `annotate`:
 ```cpp
-int foo __attribute__((annotate("grappa_global")));
+    int foo __attribute__((annotate("grappa_global")));
 ```
 * In LLVM IR, these annotations show up as "calls" to `@llvm.var.annotation`: https://gist.github.com/3615160
 * Some instructions on how to parse these in an LLVM Pass: [Stack Overflow: AnnotationManager](http://stackoverflow.com/questions/4976298/modern-equivalent-of-llvm-annotationmanager)
@@ -15,17 +15,3 @@ It seems fairly supported to hack a new attribute into Clang. This is a bit more
 * Problem with this approach is you do have to make changes to Clang source code, but hopefully in a limited number of places. 
 * As far as I can tell, it should **not** require the changes that Adrian and Joe had to make. There have been some efforts to improve how this is handled since 2.9 which they hacked. Will have to implement it to be sure.
 * See: [Clang Internals - Adding Attributes](http://clang.llvm.org/docs/InternalsManual.html#AddingAttributes)
-
-## Implementing enhanced syntax
-* See [[Enhanced syntax]] (or [Enhanced syntax](Enhanced-syntax)).
-
-## Existing support
-| Compiler | Plugin support        |
-|----------|-----------------------|
-| GCC      | 4.7 has good support. |
-| Clang    | Next to none.         |
-| LLVM     | Highly extensible.    |
-
-### Math support?
-
-$$ \frac{1}{2} $$
