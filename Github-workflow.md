@@ -46,7 +46,7 @@ Usually on Github you see pull requests in the context of people who are not inv
 
 ### Merging when complete
 * If you don't mind the string of commits showing up in master as is, then in Github you can just press the "Merge pull request" button at the bottom of the pull request.
-  * If automatic merge isn't possible, Github will warn you, and you'll have to manually (in a local repo) do the manual merge. The pull request should have instructions for how to do this (but it may be pretty involved).
+  * If automatic merge isn't possible, Github will warn you, and you'll have to manually (in a local repo) do the merge. The pull request should have instructions for how to do this (but it may be pretty involved).
 * If you'd rather clean up the commits first, you have two ways to do this (not for the faint of heart):
   * Interactive rebase and merge
     * If you're brave enough to attempt interactive rebasing, this can be a nice way to clean up a branch into reasonably sensible commits, and *get rid of intermediate merge commits* that have happened in the process of staying up-to-date with master.
