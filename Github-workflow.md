@@ -48,13 +48,19 @@ Usually on Github you see pull requests in the context of people who are not inv
   * Interactive rebase and merge
     * If you're brave enough to attempt interactive rebasing, this can be a nice way to clean up a branch into reasonably sensible commits, and *get rid of intermediate merge commits* that have happened in the process of staying up-to-date with master.
     * How-to:
-      * Save original branch for posterity (and in case you screw the next steps up):
-        `git branch feature-base-orig`
-      * Do interactive rebase of the branch (if you don't know how, probably don't try this)
-      * Force-push **just that branch** to Github: `git push --force origin feature-foo`
-        * **Warning:** this will replace the original commits on Github, others who have checked out this branch should delete their local branch and re-checkout
-      * Github should now show the newly rebased commits rather than what was there before (don't worry, you can still see comments on the old diffs)
-      * From Github, you should be able to do a fast-forward merge of the pull request.
+      ```bash
+      # Save original branch for posterity (and in case you screw the next steps up):
+      > git branch feature-base-orig
+      # Do interactive rebase of the branch (if you don't know how, probably don't try this)
+      > git rebase --interactive
+      # Force-push **just that branch** to Github
+      # *Warning*: this will replace the original commits on Github, others who have 
+      # checked out this branch should delete their local branch and re-checkout
+      > git push --force origin feature-foo`
+      # Github should now show the newly rebased commits rather than what was there
+      # before (don't worry, you can still see comments on the old diffs)
+      # From Github, you should be able to do a fast-forward merge of the pull request.
+      ```
   * Squashed merge (not recommended):
     * Not sure if this resolves the pull request automatically. Creates a new commit on the target branch with the full diff of all the commits in the merged branch. Doesn't give credit to original committer.
     * How-to (should look something like this) Assuming branch to be merged is named 'feature-foo'. In local repo:
