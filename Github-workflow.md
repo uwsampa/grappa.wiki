@@ -2,7 +2,10 @@ This document will be used to keep notes on how to do development for the Grappa
 
 First of all, though we will all have push rights on the "root" Github (nelsonje/grappa), maybe we should try doing the "Github" way and each have forks which we submit pull requests from? Is there another way we can get code-reviews?
 
-# Develop on a new branch
+## Clone the code
+Become a collaborator on the [Github project](http://github.com/nelsonje/grappa). Follow Github's instructions for cloning to your own machine.
+
+## Develop on a new branch
 If you're working on a new feature, make a new branch and push to it.
 
 Here's how it goes:
@@ -21,27 +24,27 @@ Here's how it goes:
 > git push
 ```
 
-## Checkout someone else's feature branch (or your own on a different local repo)
+### Checkout someone else's feature branch (or your own on a different local repo)
 ```
 > git fetch origin
 > git checkout --track origin/feature-foo
 ```
 
-# Pull Requests == Code Reviews
+## Pull Requests == Code Reviews
 Usually on Github you see pull requests in the context of people who are not involved in the project getting their work included in the main repo. However, Github supports doing pull requests on branches as well (in fact, according to [Scott Chacon](http://scottchacon.com/2011/08/31/github-flow.html) this is what Github's developers themselves do).
 
-## Submitting new pull request
+### Submitting new pull request
 * Make sure the shared feature branch on Github is up to date (`git push` from feature branch)
 * Go to [Grappa on Github](http://github.com/nelsonje/grappa).
 * Click on the "Pull Request" button at the top.
 * Choose the feature branch in the right side dropdown, write description of new feature, and submit.
 
-## Comments, feedback, fixes
+### Comments, feedback, fixes
 * Others can make overall comments in the pull request Discussion thread ("Discussion" tab)
 * Line-by-line comments can be made on *commits* or *diffs*, just go to the respective tab.
 * Fixes can be made by adding more commits to the branch. They should automatically get added to the pull request.
 
-## Merging when complete
+### Merging when complete
 * If you don't mind the string of commits showing up in master as is, then in Github you can just press the "Merge pull request" button at the bottom of the pull request.
   * If automatic merge isn't possible, Github will warn you, and you'll have to manually (in a local repo) do the manual merge. The pull request should have instructions for how to do this (but it may be pretty involved).
 * If you'd rather clean up the commits first, you have two ways to do this (not for the faint of heart):
