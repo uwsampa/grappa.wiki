@@ -2,7 +2,7 @@
 Notes and ideas related to the enhanced C++ syntax that we'd like to have to write Grappa programs easier (and better). Most likely these will consist of uses of C++11 features such as lambdas, GCC (or C++11-style) attributes (on types or code blocks), and good old-fashioned compiler pragmas.
 
 ## TODO
-* Nail down a list of global * analyses and try to decide which ones are implementable
+* Nail down a list of global analyses and try to decide which ones are implementable
 * See if it looks like DragonEgg would carry attributes through to LLVM IR, and look into how Cilk constructs would appear in LLVM IR (probably have to do that ourselves?)
 * Come up with syntax for if we did `grappa_spawn` and `grappa_for` as hijacked function calls
 
@@ -22,12 +22,13 @@ xs[i] = 1; // => SoftXMT_delegate_write(xs+i, 1);
 - Make compiler 'aware' of these global pointers and allow it to do caching around them as long as it knows it can hold onto the value.
     - If this pass is done after the compiler has determined which loads/stores it can keep in registers, then this might just happen automatically
     - LLVM passes can determine where things could be kept in registers to eliminate redundant loads, etc. 
-        * Trick would be making sure it uses normal loads/stores to put temp values on the task's own stack (if not done right, could issue delegate ops for *all* loads/stores)
+      - Trick would be making sure it uses normal loads/stores to put temp values on the task's own stack (if not done right, could issue delegate ops for *all* loads/stores)
     - For instance, compiler can issue a single delegate read each for `xs[j]` & `xs[i]` in: `int distance = (xs[j]-xs[i])*(xs[j]-xs[i])`.
 - Special Grappa-specific transformations
 	- Cache adjacent dereferences (special case of 'bundle' operation below?)
-	```cpp
-	int vstart = xoff[2*v];
+
+  ```cpp
+  int vstart = xoff[2*v];
 	int vend = xoff[2*v+1];
 	// generates:
 	int _buf[2];
@@ -36,31 +37,31 @@ xs[i] = 1; // => SoftXMT_delegate_write(xs+i, 1);
 	int vend = cxoff[1];
 	```
 	- Bundle multiple remote reads and issue them together to allow the delegate ops to proceed in parallel
-		* Requires knowing dependences between reads and allowable reorderings
+    * Requires knowing dependences between reads and allowable reorderings
     * Also handle multiple "allreduce"s, e.g.:
     ```cpp
     nfrontier_edges += allreduce_add(delta_frontier_edges);
     nremaining_edges += allreduce_add(delta_frontier_edges);
     ```
 	- Automatically generate 'update' delegate ops
-		* There may be cases where a variable is simply read and updated (simplest case is +=, but more complicated operations may be done)
-		* It should be safe to transform these from a delegate read and delegate write into a single delegate 'update'
-	
+    * There may be cases where a variable is simply read and updated (simplest case is +=, but more complicated operations may be done)
+    * It should be safe to transform these from a delegate read and delegate write into a single delegate 'update'
+
 ## Tasks
 - Use lambdas to get a closure which 'captures' the stuff we'd need to package with the task
 - Need compiler support in order to:
 	- Handle pass-by-reference captures
-		* either disallow them for public/remote tasks 
-		* or change them into appropriate delegate reads/writes
+    * either disallow them for public/remote tasks 
+    * or change them into appropriate delegate reads/writes
 
 ### Possible syntaxes
 * Cilk-like  `spawn` keyword
 	- Cilk uses a special keyword, we don't want to hack the frontend ourselves, so options are:
-	    - Use Cilk-Plus GCC branch, with DragonEgg plugin to do LLVM optimization and codegen passes.
-	    - *Not* GCC-style attributes can't go on statements (specifically function calls)
-	    - C++11 attributes can go on statements, but neither GCC or Clang supports these yet
+    - Use Cilk-Plus GCC branch, with DragonEgg plugin to do LLVM optimization and codegen passes.
+    - *Not* GCC-style attributes can't go on statements (specifically function calls)
+    - C++11 attributes can go on statements, but neither GCC or Clang supports these yet
 	- Do we want Cilk semantics as well?
-	    - Implicit `sync` when the `spawn` goes out of scope
+    - Implicit `sync` when the `spawn` goes out of scope
 	- Example:
 	```cpp
 	int pair[2];
@@ -126,8 +127,8 @@ xs[i] = 1; // => SoftXMT_delegate_write(xs+i, 1);
 	```
 - Continuations...
 	- Rather than suspending on long delegate operations, with some compiler help we could turn the stuff after a delegate operation into a 'continuation' (lambda) that gets executed when the delegate finishes
-		- It isn't clear if this is better than tying up a stack because the data for the continuation has to live somewhere
-		- Might only be useful if the amount of state needed for the continuation is small, then it can just be sent along with the delegate op and optionally executed at remote location
+    - It isn't clear if this is better than tying up a stack because the data for the continuation has to live somewhere
+    - Might only be useful if the amount of state needed for the continuation is small, then it can just be sent along with the delegate op and optionally executed at remote location
 	- Example:
 	```cpp
 	int x = 13;
@@ -167,7 +168,7 @@ We've discussed using Cilk-style semantics in for loops. In particular, it would
 
 * New C++11 for-each loops.
 	- For-each syntax with 'range' construct
-		- Allows to restrict to only strict ranges rather than having to make sure their loop increment is good
+    - Allows to restrict to only strict ranges rather than having to make sure their loop increment is good
 	- Example:
 	```cpp
 	grappa_for (int i : range(0, N)) {
