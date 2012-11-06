@@ -32,7 +32,7 @@ Usually on Github you see pull requests in the context of people who are not inv
 
 ## Submitting new pull request
 * Make sure the shared feature branch on Github is up to date (`git push` from feature branch)
-* Go to [Grappa on Github](github.com/nelsonje/grappa).
+* Go to [Grappa on Github](http://github.com/nelsonje/grappa).
 * Click on the "Pull Request" button at the top.
 * Choose the feature branch in the right side dropdown, write description of new feature, and submit.
 
