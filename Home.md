@@ -1,5 +1,8 @@
 Welcome to the grappa wiki!
 
+## How-to
+[[Github workflow]]: How to use the Github repo.
+
 ## Tools
 [[HDFS]]: Distributed file system which we want to use to do parallel cluster IO.
 
