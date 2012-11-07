@@ -26,7 +26,6 @@ xs[i] = 1; // => SoftXMT_delegate_write(xs+i, 1);
     - For instance, compiler can issue a single delegate read each for `xs[j]` & `xs[i]` in: `int distance = (xs[j]-xs[i])*(xs[j]-xs[i])`.
 - Special Grappa-specific transformations
 	- Cache adjacent dereferences (special case of 'bundle' operation below?)
-
   ```cpp
   int vstart = xoff[2*v];
 	int vend = xoff[2*v+1];
