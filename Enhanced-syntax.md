@@ -26,15 +26,15 @@ xs[i] = 1; // => SoftXMT_delegate_write(xs+i, 1);
     - For instance, compiler can issue a single delegate read each for `xs[j]` & `xs[i]` in: `int distance = (xs[j]-xs[i])*(xs[j]-xs[i])`.
 - Special Grappa-specific transformations
 	- Cache adjacent dereferences (special case of 'bundle' operation below?)
-  ```cpp
-  int vstart = xoff[2*v];
-	int vend = xoff[2*v+1];
-	// generates:
-	int _buf[2];
-	Incoherent<int>::RO cxoff(xoff+2*v, 2, _buf);
-	int vstart = cxoff[0];
-	int vend = cxoff[1];
-	```
+    ```cpp
+    int vstart = xoff[2*v];
+    int vend = xoff[2*v+1];
+    // generates:
+    int _buf[2];
+    Incoherent<int>::RO cxoff(xoff+2*v, 2, _buf);
+    int vstart = cxoff[0];
+    int vend = cxoff[1];
+    ```
 	- Bundle multiple remote reads and issue them together to allow the delegate ops to proceed in parallel
     * Requires knowing dependences between reads and allowable reorderings
     * Also handle multiple "allreduce"s, e.g.:
