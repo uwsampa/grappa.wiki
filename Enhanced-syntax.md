@@ -42,7 +42,11 @@ xs[i] = 1; // => SoftXMT_delegate_write(xs+i, 1);
     nfrontier_edges += allreduce_add(delta_frontier_edges);
     nremaining_edges += allreduce_add(delta_frontier_edges);
     ```
-	- Automatically generate 'update' delegate ops
+  - Delay consistency where possible
+    * if no possible reads-after-write in a loop, generate feed-forward delegate instead, sync on the outermost scope where no RAW still holds (and that will have a global join)
+    * would require the ability to tag which global joiner to use (use template parameter to pick a global joiner statically, do this at forall loop to sync on and in delegate call)
+
+	- Automatically generate 'update' delegate ops (simpler special case of automatic delegates)
     * There may be cases where a variable is simply read and updated (simplest case is +=, but more complicated operations may be done)
     * It should be safe to transform these from a delegate read and delegate write into a single delegate 'update'
 
@@ -240,3 +244,11 @@ We've discussed using Cilk-style semantics in for loops. In particular, it would
 		fetch_add(&xs[i], n);
 	}
 	```
+
+
+## Replicated stuff
+* Common things that are RO (base ptrs)
+  - maybe also handled transparently by assuming RO shared args and using "ArgCache"
+* Common things we want local access to (push buffer)
+  - maybe this shouldn't be exposed at all, allocate on a node, talk to it through a global pointer, and the runtime sorts out where copies are placed or things are buffered in order to run efficiently
+
