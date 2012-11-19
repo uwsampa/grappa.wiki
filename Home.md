@@ -12,3 +12,5 @@ Welcome to the grappa wiki!
 [[Compiler implementation]]: Clang/LLVM implementation notes.
 
 [[Datalog notes]]: Notes on how we can help Bill Howe's group.
+
+[[Distributing data]]: Notes on how to control the distribution of data structures.
