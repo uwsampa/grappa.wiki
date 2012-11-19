@@ -10,5 +10,5 @@ List solutions on top of Grappa and/or solutions within Grappa memory allocation
 * Within-Grappa solutions
   * Provide construct to malloc an array of same type T with the same start node as another array. For allocator simplicity this might be done in a way that wastes space.
 * Atop-Grappa solutions
-  * Allocate the second array to be large enough so that the start pointer is the same node as the first array.
+  * Allocate the second array to be large enough so that the effective start pointer can be to the same node as the first array.
   * Struct-of-arrays to array-of-structs transformation, to force the two arrays to be distributed alike.
