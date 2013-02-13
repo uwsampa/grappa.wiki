@@ -37,6 +37,14 @@ Usually on Github you see pull requests in the context of people who are not inv
 * Click on the "Pull Request" button at the top.
 * Choose the feature branch in the right side dropdown, write description of new feature, and submit.
 
+### Submitting new pull request based on an existing Issue
+* In Github, Pull Requests are Issues, but Issues are not in and of themselves Pull Requests. If you set out to solve an issue in a new branch, and want to submit a pull request to solve it, you can reference the issue in your pull request, but the issue still hangs around.
+* To directly associate a new pull request with an existing issue, there is not *currently* support in the Github UI, but the API supports it, and the command-line Github tool [`hub`](https://github.com/defunkt/hub) uses it.
+* If, for example you have a branch `new-feature` (the "head" branch) that fixes [Issue #36](https://github.com/nelsonje/grappa/issues/36), and you would like to merge into `master` (the "base" branch), the command is:
+  ```bash
+  hub pull-request -b nelsonje:master -h nelsonje:new-feature https://github.com/nelsonje/grappa/issues/36
+  ```
+
 ### Comments, feedback, fixes
 * Others can make overall comments in the pull request Discussion thread ("Discussion" tab)
 * Line-by-line comments can be made on *commits* or *diffs*, just go to the respective tab.
@@ -72,4 +80,3 @@ Usually on Github you see pull requests in the context of people who are not inv
     # push changes back up to Github master
     > git push
     ```
-
