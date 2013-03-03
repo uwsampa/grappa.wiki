@@ -16,3 +16,5 @@ Welcome to the grappa wiki!
 [[Datalog notes]]: Notes on how we can help Bill Howe's group.
 
 [[Distributing data]]: Notes on how to control the distribution of data structures.
+
+[[Related and interesting projects]]: linkdump of related projects and publications
