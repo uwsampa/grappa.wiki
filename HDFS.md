@@ -3,6 +3,24 @@ Apache Hadoop includes a distributed file system called "HDFS" which we plan to 
 For now, we have the latest stable version of Hadoop downloaded from [hadoop.apache.org](http://hadoop.apache.org/common/releases.html#Download), installed at:
 `/sampa/share/hadoop-1.0.3`
 
+## How to get it back up and running
+For a variety of reasons, our HDFS stuff dies sometimes or needs kicking to get it working again. Here's the list of commands I typically run to reboot it:
+
+```bash
+# from 'n71.sampa'
+/sampa/share/hadoop-1.0.3/bin/stop-dfs.sh
+/sampa/share/hadoop-1.0.3/bin/start-dfs.sh
+ssh n69
+# from 'n69'
+/sampa/share/polysh/polysh.py `sinfo -p grappa -o '%n' -h`
+# from 'polysh' prompt:
+ready (12)> sudo /sampa/share/hadoop-1.0.3/bin/stop-fuse-dfs.sh
+ready (12)> :hide_password
+<enter password>
+ready (12)> sudo /sampa/share/hadoop-1.0.3/bin/start-fuse-dfs.sh
+```
+
+
 ## Environment variables:
 ```bash
 JAVA_HOME=/usr/lib/jvm/java-1.6.0-openjdk-1.6.0.0.x86_64
