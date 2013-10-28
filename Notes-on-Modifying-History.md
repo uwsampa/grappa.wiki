@@ -14,3 +14,12 @@ git branch -r | grep -v "HEAD" | ruby -ne 'puts $_[/origin\/(.+)/,1]' | xargs -n
 git push -u origin <branch>
 
 ```
+
+## Branches
+- master (duh)
+- cmake-port
+- bholt-app-fft
+
+## Doc branches
+- asplos14-de-anonymized
+- sosp-bofa
