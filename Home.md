@@ -18,3 +18,6 @@ Welcome to the grappa wiki!
 [[Distributing data]]: Notes on how to control the distribution of data structures.
 
 [[Related and interesting projects]]: linkdump of related projects and publications
+
+[[Wish list]]: Ideas and features we may want to explore in the future
+
