@@ -3,8 +3,6 @@ Welcome to the grappa wiki!
 ## How-to
 [[Github workflow]]: How to use the Github repo.
 
-[[CMake]]: How to use CMake to build Grappa.
-
 ## Tools
 [[HDFS]]: Distributed file system which we want to use to do parallel cluster IO.
 
