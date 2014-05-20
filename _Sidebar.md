@@ -1,1 +1,1 @@
-For more info, go to grappa.io.
+For more info, see [grappa.io](http://grappa.io).
