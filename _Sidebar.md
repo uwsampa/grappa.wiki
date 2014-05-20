@@ -1,1 +1,0 @@
-For more info, see [grappa.io](http://grappa.io).
