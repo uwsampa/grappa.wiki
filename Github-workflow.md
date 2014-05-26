@@ -1,7 +1,7 @@
 This document will be used to keep notes on how to do development for the Grappa Github repository.
 
 ## Clone the code
-Become a collaborator on the [Github project](http://github.com/nelsonje/grappa). Follow Github's instructions for cloning to your own machine.
+Become a collaborator on the [Github project](http://github.com/uwsampa/grappa). Follow Github's instructions for cloning to your own machine.
 
 ## Develop on a new branch
 If you're working on a new feature, make a new branch and push to it.
@@ -33,7 +33,7 @@ Usually on Github you see pull requests in the context of people who are not inv
 
 ### Submitting new pull request
 * Make sure the shared feature branch on Github is up to date (`git push` from feature branch)
-* Go to [Grappa on Github](http://github.com/nelsonje/grappa).
+* Go to [Grappa on Github](http://github.com/uwsampa/grappa).
 * Click on the "Pull Request" button at the top.
 * Choose the feature branch in the right side dropdown, write description of new feature, and submit.
 
@@ -42,7 +42,7 @@ Usually on Github you see pull requests in the context of people who are not inv
 * To directly associate a new pull request with an existing issue, there is not *currently* support in the Github UI, but the API supports it, and the command-line Github tool [`hub`](https://github.com/defunkt/hub) uses it.
 * If, for example you have a branch `new-feature` (the "head" branch) that fixes [Issue #36](https://github.com/nelsonje/grappa/issues/36), and you would like to merge into `master` (the "base" branch), the command is:
   ```bash
-  hub pull-request -b nelsonje:master -h nelsonje:new-feature https://github.com/nelsonje/grappa/issues/36
+  hub pull-request -b uwsampa:master -h uwsampa:new-feature https://github.com/uwsampa/grappa/issues/36
   ```
 
 ### Comments, feedback, fixes
