@@ -33,20 +33,20 @@ https://github.com/uwsampa/grappa/blob/nelson%2BGlobalArray/applications/intelPa
 
 ## Single-core performance
 
-Reference OpenMP version (5Kx5K problem): 407 MFlops/s
-Reference MPI version (20Kx20K problem): 879 MFlops/s
-Grappa MPI-like version (20Kx20K problem): 871 MFlops/s
+* Reference OpenMP version (5Kx5K problem): 407 MFlops/s
+* Reference MPI version (20Kx20K problem): 879 MFlops/s
+* Grappa MPI-like version (20Kx20K problem): 871 MFlops/s
 
-Grappa blocking version (20Kx20K problem): ~5 MFlops/s
-Grappa feed-forward version (20Kx20K problem): ~5 MFlops/s
+* Grappa blocking version (20Kx20K problem): ~5 MFlops/s
+* Grappa feed-forward version (20Kx20K problem): ~5 MFlops/s
 
 ## Multi-core performance
 
-Reference OpenMP version (6Kx6K problem, 8 cores): 2040 MFlops/s
-Reference MPI version (20Kx20K problem, 8 cores): 1941 MFlops/s
-Grappa MPI-like version (20Kx20K problem, 8 cores): 6802 MFlops/s
+* Reference OpenMP version (6Kx6K problem, 8 cores): 2040 MFlops/s
+* Reference MPI version (20Kx20K problem, 8 cores): 1941 MFlops/s
+* Grappa MPI-like version (20Kx20K problem, 8 cores): 6802 MFlops/s
 
 ## Multi-node performance
 
-Reference MPI version (40Kx40K problem, 8 nodes x 8 cores): 6608 MFlops/s
-Grappa MPI-like version (40Kx40K problem, 8 nodes x 8 cores): 52594 MFlops/s
+* Reference MPI version (40Kx40K problem, 8 nodes x 8 cores): 6608 MFlops/s
+* Grappa MPI-like version (40Kx40K problem, 8 nodes x 8 cores): 52594 MFlops/s
