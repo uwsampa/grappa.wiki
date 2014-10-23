@@ -17,12 +17,17 @@ The iteration is here: [[https://github.com/uwsampa/grappa/blob/nelson%2BGlobalA
 
 ## Blocking version
 
+Supporting this version would be ideal---it wraps every cell in the array with a full bit, and then does blocking reads and blocking writes. Unfortunately the multiple round-trips and array indexing kill performance right now.
+
+https://github.com/uwsampa/grappa/blob/nelson%2BGlobalArray/applications/intelParRes/synch_p2p/p2p.cpp#L78
 
 ## Feed-forward version
 
+https://github.com/uwsampa/grappa/blob/nelson%2BGlobalArray/applications/intelParRes/synch_p2p/p2p-forward.cpp#L88
+
 ## Combining futures
 
-The idea with this kernel is to delay the execution of the 
+(to be explained)
 
 # Performance
 
@@ -32,8 +37,8 @@ Reference OpenMP version (5Kx5K problem): 407 MFlops/s
 Reference MPI version (20Kx20K problem): 879 MFlops/s
 Grappa MPI-like version (20Kx20K problem): 871 MFlops/s
 
-Grappa blocking version (20Kx20K problem): 5 MFlops/s (!)
-Grappa feed-forward version (20Kx20K problem): 5 MFlops/s (!)
+Grappa blocking version (20Kx20K problem): ~5 MFlops/s
+Grappa feed-forward version (20Kx20K problem): ~5 MFlops/s
 
 ## Multi-core performance
 
