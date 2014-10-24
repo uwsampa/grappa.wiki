@@ -1,4 +1,4 @@
-We've been exploring ideas for the implementation the synch_p2p kernel from the Intel Parallel Research Kernels [[http://github.com/ParRes]] on Grappa. We're interested in three questions:
+We've been exploring ideas for the implementation the synch_p2p kernel from the Intel Parallel Research Kernels ([[http://github.com/ParRes]]) on Grappa. We're interested in three questions:
 * What can we do that has nearest-to-native performance?
 * What's the prettiest implementation we can come up with?
 * What needs to improve to make the pretty one fast?
