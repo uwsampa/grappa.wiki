@@ -38,6 +38,7 @@ https://github.com/uwsampa/grappa/blob/nelson%2BGlobalArray/applications/intelPa
 * Reference OpenMP version (5Kx5K problem): 407 MFlops/s
 * Reference MPI version (20Kx20K problem): 879 MFlops/s
 * Grappa MPI-like version (20Kx20K problem): 871 MFlops/s
+
 * Grappa blocking version (20Kx20K problem): ~5 MFlops/s
 * Grappa feed-forward version (20Kx20K problem): ~5 MFlops/s
 
