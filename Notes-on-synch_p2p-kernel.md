@@ -39,7 +39,7 @@ https://github.com/uwsampa/grappa/blob/nelson%2BGlobalArray/applications/intelPa
 * Reference MPI version (20Kx20K problem): 879 MFlops/s
 * Grappa MPI-like version (20Kx20K problem): 871 MFlops/s
 
-These versions 
+These versions are currently limited primarily by our unoptimized, proof-of-concept array indexing.
 * Grappa blocking version (20Kx20K problem): ~5 MFlops/s
 * Grappa feed-forward version (20Kx20K problem): ~5 MFlops/s
 
