@@ -9,9 +9,9 @@ Our experiments are all run on our cluster of 12 X5650 Westmere Xeons with 24 GB
 
 ## MPI-like version
 
-This uses a similar strategy to the reference code: it partitions rows across all the cores/processes in the job, and adds a column of ghost-cell full-bit-wrapped doubles on each core to communicate values and synchronize between cores. Cores iterate over their strips by row. When a core finishes a segment, it writes the last value it computed into the corresponding full bit on the next core. The next core blocks on the left and diagonal ghost full bits for its current row; when they are filled it computes the segment. 
+This uses a similar strategy to the reference code: it partitions rows across all the cores/processes in the job (that is, the array's columns are block-distributed), and adds a column of ghost-cell full-bit-wrapped doubles on each core to communicate values and synchronize between cores. Cores iterate over their strips by row. When a core finishes a segment, it writes the last value it computed into the corresponding full bit on the next core. The next core blocks on the left and diagonal ghost full bits for its current row; when they are filled it computes the segment. 
 
-Since the full-bit write at the end of the segment is asynchronous, the first core is able to continue iterating over its rows. This allows multiple rows to be computed simultaneously in a software-pipelined way.
+Since the full-bit write at the end of the segment is asynchronous, the first core is able to continue iterating over its rows. This allows multiple rows to be computed simultaneously in a software-pipelined way. Grappa's aggregation helps automatically coarsen this compared to the reference MPI version.
 
 The iteration is here: [[https://github.com/uwsampa/grappa/blob/nelson%2BGlobalArray/applications/intelParRes/synch_p2p/p2p-border.cpp#L129]]
 
@@ -39,6 +39,7 @@ https://github.com/uwsampa/grappa/blob/nelson%2BGlobalArray/applications/intelPa
 * Reference MPI version (20Kx20K problem): 879 MFlops/s
 * Grappa MPI-like version (20Kx20K problem): 871 MFlops/s
 
+These versions 
 * Grappa blocking version (20Kx20K problem): ~5 MFlops/s
 * Grappa feed-forward version (20Kx20K problem): ~5 MFlops/s
 
