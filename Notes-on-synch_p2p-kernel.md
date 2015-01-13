@@ -3,7 +3,7 @@ We've been exploring ideas for the implementation the synch_p2p kernel from the 
 * What's the prettiest implementation we can come up with?
 * What needs to improve to make the pretty one fast?
 
-Our experiments are all run on our cluster of 12 X5650 Westmere Xeons with 24 GB RAM each Mellanox QDR InfiniBand.
+Our experiments are all run on our cluster of 12 X5650 Westmere Xeons with 24 GB RAM each and Mellanox QDR InfiniBand.
 
 # Implementations
 
