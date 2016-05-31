@@ -7,6 +7,7 @@ The flag ```--locale_shared_fraction``` changes the balance between using DRAM f
 Two other memory pools are allocated within the locale shared memory:
 * ```--shared_pool_memory_fraction``` is the fraction of the locale shared memory to use for the shared heap (sending heap messages)
 * ```--global_heap_fraction``` is the fraction of the locale shared memory to use for global shared heap (e.g. global and symmetric arrays)
+
 The rest of the locale shared memory is used for data allocated with functions like ```locale_alloc<>()``` and ```locale_new<>()```, as well as other shared runtime data structures. Some amount of locale shared memory must be available for these bits of data, so ```--shared_pool_memory_fraction``` and ```--global_heap_fraction``` both default to 0.25, and may be adjusted upwards a bit. Probably 0.5 is too much for either of these. It depends on the demands of the application.
 
 ![image](https://cloud.githubusercontent.com/assets/1979690/8732082/0fabb96e-2bb0-11e5-97af-61091aa9d8d6.png)
